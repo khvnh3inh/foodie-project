@@ -1,0 +1,30 @@
+$kind: http-request
+name: TC096 - Cập nhật Location và kiểm tra lưu sau tải lại (API step only)
+description: API hỗ trợ cập nhật; cần mở lại UI và dùng SQL SELECT để xác minh lưu bền vững.
+url: "{{baseUrl}}/api/users/profile"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "binh113 Location test",
+      "bio": "Location persistence test",
+      "location": "District 1, Ho Chi Minh City"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC096 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 3000

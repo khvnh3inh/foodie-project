@@ -1,0 +1,15 @@
+@host = http://localhost:5000
+
+### Danh mục + số công thức thật (ẩn danh)
+GET {{host}}/api/explore/categories
+
+### Thịnh hành hôm nay / tuần này
+GET {{host}}/api/posts/trending?range=day&limit=8
+###
+GET {{host}}/api/posts/trending?range=week&limit=8
+
+### Công thức theo danh mục, sắp xếp, phân trang (nextCursor -> cursor)
+GET {{host}}/api/posts/feed?type=recipe&category=mon-nuoc&sort=likes&limit=12
+
+### Danh mục sai -> 400
+GET {{host}}/api/posts/feed?type=recipe&category=khong-co

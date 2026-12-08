@@ -1,0 +1,33 @@
+$kind: http-request
+description: "Test case TC229. Expected HTTP 400. "
+url: "{{baseUrl}}/api/restaurants/submit"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{name201}}",
+      "address": "123 Test Street",
+      "ratingTaste": 4,
+      "ratingPrice": 4,
+      "ratingSpace": 4,
+      "ratingService": 4,
+      "content": "x"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.variables.set("name201","N".repeat(201));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC229 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 31000

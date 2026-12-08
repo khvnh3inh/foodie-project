@@ -1,0 +1,17 @@
+$kind: http-request
+description: GET /api/posts/feed?type=not-supported
+url: "{{baseUrl}}/api/posts/feed?type=not-supported"
+method: GET
+queryParams:
+  type: not-supported
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC122 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 6000

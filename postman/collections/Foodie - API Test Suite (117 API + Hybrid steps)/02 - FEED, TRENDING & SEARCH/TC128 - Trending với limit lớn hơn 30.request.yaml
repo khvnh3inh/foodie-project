@@ -1,0 +1,22 @@
+$kind: http-request
+description: "Test case TC128. Expected HTTP 200. "
+url: "{{baseUrl}}/api/posts/trending?range=week&limit=31"
+method: GET
+queryParams:
+  range: week
+  limit: "31"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC128 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+      const j=pm.response.json(); pm.test("Trending không vượt 30 item",()=>pm.expect((j.data||[]).length).to.be.at.most(30));
+    language: text/javascript
+order: 12000

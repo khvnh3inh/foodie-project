@@ -1,0 +1,17 @@
+$kind: http-request
+description: "Test case TC247. Expected HTTP 404. "
+url: "{{baseUrl}}/api/admin/comments/2147483647"
+method: DELETE
+headers:
+  Authorization: Bearer {{adminToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC247 - HTTP status mong đợi: 404", function () {
+          pm.response.to.have.status(404);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 10000

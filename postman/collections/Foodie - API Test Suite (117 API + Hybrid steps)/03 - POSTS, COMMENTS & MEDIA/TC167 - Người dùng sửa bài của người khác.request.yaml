@@ -1,0 +1,36 @@
+$kind: http-request
+description: "Test case TC167. Expected HTTP 403. Requires fixture: otherPostId"
+url: "{{baseUrl}}/api/posts/{{otherPostId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "title": "Unauthorized edit",
+      "content": "TC167",
+      "recipeData": null,
+      "locationName": null,
+      "locationAddress": null,
+      "category": null
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("otherPostId")) {
+        console.warn("TC167 skipped: thiếu fixture environment: otherPostId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC167 - HTTP status mong đợi: 403", function () {
+          pm.response.to.have.status(403);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 7000

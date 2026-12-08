@@ -1,0 +1,35 @@
+$kind: http-request
+description: "Test case TC177. Expected HTTP 201. Requires fixture: postId"
+url: "{{baseUrl}}/api/posts/{{postId}}/comments"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "content": "{{comment1000}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("postId")) {
+        console.warn("TC177 skipped: thiếu fixture environment: postId");
+        pm.execution.skipRequest();
+      }
+      pm.variables.set("comment1000","x".repeat(1000));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC177 - HTTP status mong đợi: 201", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 13000

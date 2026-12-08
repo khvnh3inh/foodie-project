@@ -1,0 +1,36 @@
+$kind: http-request
+name: TC176 - Đối chiếu RecipeData sau khi sửa bài (API step only)
+description: Sau khi API update, chạy SELECT Posts.RecipeData và mở lại modal UI.
+url: "{{baseUrl}}/api/posts/{{postId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "title": "TC176 RecipeData check",
+      "content": "Updated content, preserve RecipeData"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("postId")) {
+        console.warn("TC176 skipped: thiếu fixture environment: postId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC176 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 14000

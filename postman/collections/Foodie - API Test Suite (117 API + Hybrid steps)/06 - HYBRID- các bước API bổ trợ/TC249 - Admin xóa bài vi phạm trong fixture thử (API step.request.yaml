@@ -1,0 +1,28 @@
+$kind: http-request
+name: TC249 - Admin xóa bài vi phạm trong fixture thử (API step only)
+description: "DESTRUCTIVE: chỉ dùng post fixture thử riêng, không dùng bài viết thật."
+url: "{{baseUrl}}/api/admin/posts/{{testDeletePostId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{adminToken}}
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("testDeletePostId")) {
+        console.warn("TC249 skipped: thiếu fixture environment: testDeletePostId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC249 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 18000

@@ -1,0 +1,38 @@
+$kind: http-request
+name: TC189 - Tạo bài review từ luồng bài đăng với nhà hàng hợp lệ (API step only)
+description: API tạo review post; mở feed/detail để kiểm tra liên kết nhà hàng.
+url: "{{baseUrl}}/api/posts"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "title": "TC189 Review post",
+      "content": "Review linked restaurant",
+      "postType": "review",
+      "restaurantId": "{{restaurantId}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("restaurantId")) {
+        console.warn("TC189 skipped: thiếu fixture environment: restaurantId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC189 - HTTP status mong đợi: 201", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 16000

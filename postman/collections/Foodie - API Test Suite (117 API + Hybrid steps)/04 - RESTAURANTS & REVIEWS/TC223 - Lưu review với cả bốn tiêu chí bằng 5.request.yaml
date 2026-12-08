@@ -1,0 +1,39 @@
+$kind: http-request
+description: "Test case TC223. Expected HTTP 200. Requires fixture: testRestaurantId"
+url: "{{baseUrl}}/api/restaurants/review"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "restaurantId": "{{testRestaurantId}}",
+      "ratingTaste": 5,
+      "ratingPrice": 5,
+      "ratingSpace": 5,
+      "ratingService": 5,
+      "content": "TC223 four ratings all 5"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("testRestaurantId")) {
+        console.warn("TC223 skipped: thiếu fixture environment: testRestaurantId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC223 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 25000

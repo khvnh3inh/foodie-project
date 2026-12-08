@@ -1,0 +1,17 @@
+$kind: http-request
+description: Body trống để controller nhận req=null.
+url: "{{baseUrl}}/api/users/profile"
+method: PUT
+headers:
+  Authorization: Bearer {{userToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC103 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 4000

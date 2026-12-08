@@ -1,0 +1,33 @@
+$kind: http-request
+name: TC272 - Hiển thị nội dung bài có chuỗi HTML/JavaScript thử nghiệm (API step only)
+description: Tạo fixture XSS; bước xác minh không thực thi script phải mở feed/detail bằng browser và quan sát UI.
+url: "{{baseUrl}}/api/posts"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "title": "TC272 XSS fixture",
+      "content": "<script>alert(1)</script>",
+      "postType": "photo"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.variables.set("runId", Date.now().toString());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC272 - HTTP status mong đợi: 201", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 20000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users/profile"
+method: GET
+headers:
+  Authorization: Bearer {{userToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Profile User HTTP 200",()=>pm.response.to.have.status(200));
+      const j=pm.response.json();
+      pm.environment.set("userId",String(j.userId));
+    language: text/javascript
+order: 3000

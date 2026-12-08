@@ -1,0 +1,20 @@
+$kind: http-request
+description: GET /api/posts/feed?type=recipe
+url: "{{baseUrl}}/api/posts/feed?type=recipe"
+method: GET
+queryParams:
+  type: recipe
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC117 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 2000

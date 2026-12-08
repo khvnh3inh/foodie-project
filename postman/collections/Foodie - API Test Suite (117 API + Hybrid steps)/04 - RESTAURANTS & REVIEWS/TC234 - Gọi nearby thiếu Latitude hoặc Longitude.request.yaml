@@ -1,0 +1,17 @@
+$kind: http-request
+description: "Test case TC234. Expected HTTP 400. "
+url: "{{baseUrl}}/api/restaurants/nearby?radius=5"
+method: GET
+queryParams:
+  radius: "5"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC234 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 36000

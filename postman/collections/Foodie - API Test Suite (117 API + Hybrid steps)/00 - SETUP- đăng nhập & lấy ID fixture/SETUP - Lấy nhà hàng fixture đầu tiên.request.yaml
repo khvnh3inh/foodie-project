@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/restaurants?limit=10"
+method: GET
+queryParams:
+  limit: "10"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Restaurants setup response 200",()=>pm.response.to.have.status(200));
+      const j=pm.response.json(); const a=Array.isArray(j)?j:(j.data||j.items||[]);
+      if(a.length){ const x=a[0]; pm.environment.set("restaurantId",String(x.restaurantId || x.id || "")); }
+      console.log("restaurantId",pm.environment.get("restaurantId"));
+    language: text/javascript
+order: 5000

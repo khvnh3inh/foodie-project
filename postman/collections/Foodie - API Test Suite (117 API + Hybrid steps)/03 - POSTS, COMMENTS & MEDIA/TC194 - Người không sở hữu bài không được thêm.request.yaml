@@ -1,0 +1,33 @@
+$kind: http-request
+name: TC194 - Người không sở hữu bài không được thêm ảnh
+description: "Test case TC194. Expected HTTP 403. Requires fixture: otherPostId"
+url: "{{baseUrl}}/api/posts/{{otherPostId}}/images"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "imageUrl": "https://example.test/fixture.jpg",
+      "displayOrder": 0
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("otherPostId")) {
+        console.warn("TC194 skipped: thiếu fixture environment: otherPostId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC194 - HTTP status mong đợi: 403", function () {
+          pm.response.to.have.status(403);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 27000

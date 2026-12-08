@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: bd677a26-8ed4-4347-8f90-2ab68c5c1272
+
+cloudResources:
+  collections:
+    ../postman/collections/Foodie - API Test Suite (117 API + Hybrid steps): ed5289e6-7b29-4527-aa79-dac59a2c4145
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

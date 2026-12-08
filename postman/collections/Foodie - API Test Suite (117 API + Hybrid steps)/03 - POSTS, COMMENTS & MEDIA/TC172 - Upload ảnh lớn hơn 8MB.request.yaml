@@ -1,0 +1,35 @@
+$kind: http-request
+description: "Test case TC172. Expected HTTP 400. Requires fixture: postId"
+url: "{{baseUrl}}/api/posts/{{postId}}/images/upload"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "base64": "{{largeBase64}}",
+      "mimeType": "image/png",
+      "fileName": "large.png"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("postId")) {
+        console.warn("TC172 skipped: thiếu fixture environment: postId");
+        pm.execution.skipRequest();
+      }
+      // TC172 tạo Base64 >8MB; chạy riêng vì payload lớn.
+      const n=8*1024*1024+1; const words=[]; for(let i=0;i<n;i++) words.push("41"); const hex=words.join(""); const b=CryptoJS.enc.Hex.parse(hex); pm.variables.set("largeBase64",CryptoJS.enc.Base64.stringify(b));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC172 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 12000

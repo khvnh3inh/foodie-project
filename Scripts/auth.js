@@ -1,6 +1,6 @@
 ﻿/**
  * ============================================================
- *  FoodThread – Auth & Compose Module
+ *  Foodie – Auth & Compose Module
  *  Xử lý: Đăng nhập, Đăng ký, Đăng xuất, Đăng bài, Session
  * ============================================================
  */

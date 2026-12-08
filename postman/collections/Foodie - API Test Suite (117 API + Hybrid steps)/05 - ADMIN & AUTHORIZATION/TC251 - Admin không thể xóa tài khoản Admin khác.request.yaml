@@ -1,0 +1,24 @@
+$kind: http-request
+description: Chỉ chạy nếu otherAdminId là ID một tài khoản Admin khác; không dùng ID user thường.
+url: "{{baseUrl}}/api/admin/users/{{otherAdminId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{adminToken}}
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("otherAdminId")) {
+        console.warn("TC251 skipped: thiếu fixture environment: otherAdminId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC251 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 12000

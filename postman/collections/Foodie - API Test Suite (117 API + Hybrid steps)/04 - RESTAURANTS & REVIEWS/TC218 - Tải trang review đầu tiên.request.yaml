@@ -1,0 +1,28 @@
+$kind: http-request
+description: "Test case TC218. Expected HTTP 200. Requires fixture: restaurantId"
+url: "{{baseUrl}}/api/restaurants/{{restaurantId}}/reviews?page=1&limit=20"
+method: GET
+queryParams:
+  page: "1"
+  limit: "20"
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("restaurantId")) {
+        console.warn("TC218 skipped: thiếu fixture environment: restaurantId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC218 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 21000

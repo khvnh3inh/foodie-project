@@ -1,0 +1,89 @@
+﻿/* ===== 13-typography.css — font thống nhất kiểu Threads (Inter, không serif) ===== */
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "tnum" 0;
+}
+button, input, textarea, select { font-family: inherit; }
+
+/* Tiêu đề / tên: đậm, sạch, bỏ chữ có chân */
+.logo, .page-title, .section-title, .rs-title, .recipe-steps-title,
+.recipe-card-title, .map-list-header, .map-popup-name, .review-item-name,
+.write-header, .profile-name, .profile-stat-num {
+    font-family: var(--sans);
+    font-style: normal;
+    letter-spacing: -0.01em;
+}
+.page-title { font-size: 22px; font-weight: 700; }
+.section-title { font-weight: 700; }
+.recipe-card-title, .review-item-name, .map-popup-name { font-weight: 600; }
+.map-list-header { font-weight: 700; }
+
+/* Trang cá nhân giống Threads */
+.profile-name { font-size: 24px; font-weight: 700; line-height: 1.25; }
+.profile-handle { font-size: 14px; font-weight: 400; color: var(--ink3); }
+.profile-bio { font-size: 15px; line-height: 1.5; font-style: normal; }
+.profile-edit-btn { font-weight: 600; }
+.profile-stats { gap: 6px 22px; flex-wrap: wrap; }
+.profile-stat { display: flex; align-items: baseline; gap: 5px; text-align: left; }
+.profile-stat-num { font-size: 15px; font-weight: 700; color: var(--ink); }
+.profile-stat-label { font-size: 14px; color: var(--ink3); margin-top: 0; }
+.profile-stat.clickable { cursor: pointer; border-radius: 6px; }
+.profile-stat.clickable:hover .profile-stat-label,
+.profile-stat.clickable:hover .profile-stat-num { text-decoration: underline; }
+.profile-stat.clickable:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.profile-tab { font-size: 14px; font-weight: 500; }
+.profile-tab.active { font-weight: 600; }
+
+/* Tên người dùng / tên quán trong bài viết */
+.post-name, .review-item-name { font-weight: 600; }
+
+/* ===== Modal danh sách theo dõi ===== */
+.follow-list-overlay {
+    position: fixed; inset: 0; z-index: 120; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(28,24,18,.5);
+}
+.follow-list-overlay.open { display: flex; }
+.follow-list-box {
+    background: #fff; border-radius: 20px; width: 100%; max-width: 440px;
+    max-height: 80vh; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,.2);
+}
+.follow-list-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.follow-list-tabs { display: flex; gap: 6px; }
+.follow-list-tab {
+    border: none; background: none; cursor: pointer; padding: 6px 12px;
+    border-radius: 16px; font-size: 14px; font-weight: 500; color: var(--ink3);
+}
+.follow-list-tab.active { background: var(--orange-pale); color: var(--orange); font-weight: 600; }
+.follow-list-close {
+    border: none; background: none; cursor: pointer; font-size: 18px;
+    color: var(--ink3); width: 32px; height: 32px; border-radius: 50%;
+}
+.follow-list-close:hover { background: var(--cream2); }
+.follow-list-body { overflow-y: auto; padding: 6px 0; min-height: 120px; }
+.follow-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; }
+.follow-item-info { flex: 1; min-width: 0; }
+.follow-item-name { font-size: 14px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.follow-item-sub { font-size: 13px; color: var(--ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.follow-item .follow-btn { margin-left: 0; }
+.follow-list-state { padding: 40px 20px; text-align: center; color: var(--ink3); font-size: 14px; }
+.follow-list-state button {
+    margin-top: 12px; padding: 8px 20px; border: none; border-radius: 20px;
+    background: var(--orange); color: #fff; font-size: 13px; cursor: pointer;
+}
+
+/* ===== Hồ sơ người khác + link tới hồ sơ ===== */
+.profile-link { cursor: pointer; }
+span.profile-link:not(.post-name) { display: inline-flex; }
+.post-name.profile-link:hover { text-decoration: underline; }
+.follow-item-link { cursor: pointer; }
+.follow-item-info.follow-item-link:hover .follow-item-name { text-decoration: underline; }
+.profile-avatar-wrap .profile-follow-btn { margin-left: 0; padding: 8px 22px; font-size: 13px; font-weight: 600; }

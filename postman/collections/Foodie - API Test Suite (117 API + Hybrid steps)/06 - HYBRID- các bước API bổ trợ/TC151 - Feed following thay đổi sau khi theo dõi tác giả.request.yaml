@@ -1,0 +1,28 @@
+$kind: http-request
+name: TC151 - Feed following thay đổi sau khi theo dõi tác giả (API step only)
+description: Toggle follow; sau đó mở tab following trên UI để xác nhận feed.
+url: "{{baseUrl}}/api/users/follow/{{otherUserId}}"
+method: POST
+headers:
+  Authorization: Bearer {{userToken}}
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("otherUserId")) {
+        console.warn("TC151 skipped: thiếu fixture environment: otherUserId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC151 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 11000

@@ -1,0 +1,21 @@
+$kind: http-request
+name: TC148 - Kiểm tra số lượng kết quả tìm kiếm (API step only)
+description: Đối chiếu count/data với số kết quả trên UI.
+url: "{{baseUrl}}/api/posts/search?q=Phở"
+method: GET
+queryParams:
+  q: Phở
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC148 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 10000

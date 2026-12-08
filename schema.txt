@@ -1,0 +1,569 @@
+USE [master]
+GO
+/****** Object:  Database [FoodieDB]    Script Date: 10/29/2026 10:32:22 AM ******/
+CREATE DATABASE [FoodieDB]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'FoodieDB', FILENAME = N'D:\tao\MSSQL17.SQLEXPRESS\MSSQL\DATA\FoodieDB.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'FoodieDB_log', FILENAME = N'D:\tao\MSSQL17.SQLEXPRESS\MSSQL\DATA\FoodieDB_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+ALTER DATABASE [FoodieDB] SET COMPATIBILITY_LEVEL = 170
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [FoodieDB].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [FoodieDB] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [FoodieDB] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [FoodieDB] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [FoodieDB] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [FoodieDB] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [FoodieDB] SET AUTO_CLOSE OFF 
+GO
+ALTER DATABASE [FoodieDB] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [FoodieDB] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [FoodieDB] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [FoodieDB] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [FoodieDB] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [FoodieDB] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [FoodieDB] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [FoodieDB] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [FoodieDB] SET  DISABLE_BROKER 
+GO
+ALTER DATABASE [FoodieDB] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [FoodieDB] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [FoodieDB] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [FoodieDB] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [FoodieDB] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [FoodieDB] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [FoodieDB] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [FoodieDB] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [FoodieDB] SET  MULTI_USER 
+GO
+ALTER DATABASE [FoodieDB] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [FoodieDB] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [FoodieDB] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [FoodieDB] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [FoodieDB] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [FoodieDB] SET OPTIMIZED_LOCKING = OFF 
+GO
+ALTER DATABASE [FoodieDB] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [FoodieDB] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [FoodieDB] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+USE [FoodieDB]
+GO
+/****** Object:  Table [dbo].[CommentLikes]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CommentLikes](
+	[CommentId] [int] NOT NULL,
+	[UserId] [int] NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+ CONSTRAINT [PK_CommentLikes] PRIMARY KEY CLUSTERED 
+(
+	[CommentId] ASC,
+	[UserId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Comments]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Comments](
+	[CommentId] [int] IDENTITY(1,1) NOT NULL,
+	[PostId] [int] NOT NULL,
+	[UserId] [int] NOT NULL,
+	[ParentId] [int] NULL,
+	[Content] [nvarchar](max) NOT NULL,
+	[CreatedAt] [datetime2](7) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CommentId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Follows]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Follows](
+	[FollowerId] [int] NOT NULL,
+	[FollowingId] [int] NOT NULL,
+	[CreatedAt] [datetime2](7) NULL,
+ CONSTRAINT [PK_Follows] PRIMARY KEY CLUSTERED 
+(
+	[FollowerId] ASC,
+	[FollowingId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Likes]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Likes](
+	[UserId] [int] NOT NULL,
+	[PostId] [int] NOT NULL,
+	[CreatedAt] [datetime2](7) NULL,
+ CONSTRAINT [PK_Likes] PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC,
+	[PostId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PostImages]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PostImages](
+	[ImageId] [int] IDENTITY(1,1) NOT NULL,
+	[PostId] [int] NOT NULL,
+	[ImageUrl] [nvarchar](500) NOT NULL,
+	[DisplayOrder] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ImageId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Posts]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Posts](
+	[PostId] [int] IDENTITY(1,1) NOT NULL,
+	[UserId] [int] NOT NULL,
+	[RestaurantId] [int] NULL,
+	[PostType] [nvarchar](20) NOT NULL,
+	[Title] [nvarchar](300) NULL,
+	[Content] [nvarchar](max) NULL,
+	[RecipeData] [nvarchar](max) NULL,
+	[LocationName] [nvarchar](200) NULL,
+	[LocationAddress] [nvarchar](500) NULL,
+	[LikesCount] [int] NULL,
+	[CommentsCount] [int] NULL,
+	[SavesCount] [int] NULL,
+	[ViewsCount] [int] NULL,
+	[CreatedAt] [datetime2](7) NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[RepostsCount] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PostId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Reposts]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Reposts](
+	[RepostId] [int] IDENTITY(1,1) NOT NULL,
+	[UserId] [int] NOT NULL,
+	[PostId] [int] NOT NULL,
+	[Comment] [nvarchar](500) NULL,
+	[CreatedAt] [datetime2](7) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[RepostId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [PK_Reposts] UNIQUE NONCLUSTERED 
+(
+	[UserId] ASC,
+	[PostId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Restaurants]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Restaurants](
+	[RestaurantId] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](200) NOT NULL,
+	[Address] [nvarchar](500) NULL,
+	[City] [nvarchar](100) NULL,
+	[District] [nvarchar](100) NULL,
+	[Latitude] [float] NULL,
+	[Longitude] [float] NULL,
+	[Phone] [nvarchar](20) NULL,
+	[OpeningHours] [nvarchar](200) NULL,
+	[PriceRange] [nvarchar](50) NULL,
+	[AvgRating] [float] NULL,
+	[ReviewCount] [int] NULL,
+	[CreatedAt] [datetime2](7) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[RestaurantId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Reviews]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Reviews](
+	[ReviewId] [int] IDENTITY(1,1) NOT NULL,
+	[UserId] [int] NOT NULL,
+	[RestaurantId] [int] NOT NULL,
+	[RatingTaste] [float] NULL,
+	[RatingPrice] [float] NULL,
+	[RatingSpace] [float] NULL,
+	[RatingService] [float] NULL,
+	[RatingOverall] [float] NULL,
+	[Content] [nvarchar](max) NULL,
+	[VisitedAt] [date] NULL,
+	[CreatedAt] [datetime2](7) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ReviewId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Saves]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Saves](
+	[UserId] [int] NOT NULL,
+	[PostId] [int] NOT NULL,
+	[CollectionName] [nvarchar](100) NULL,
+	[CreatedAt] [datetime2](7) NULL,
+ CONSTRAINT [PK_Saves] PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC,
+	[PostId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 10/29/2026 10:32:23 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[UserId] [int] IDENTITY(1,1) NOT NULL,
+	[Username] [nvarchar](50) NOT NULL,
+	[Email] [nvarchar](100) NOT NULL,
+	[PasswordHash] [nvarchar](256) NOT NULL,
+	[FullName] [nvarchar](100) NOT NULL,
+	[AvatarUrl] [nvarchar](500) NULL,
+	[Bio] [nvarchar](500) NULL,
+	[Location] [nvarchar](200) NULL,
+	[FollowersCount] [int] NULL,
+	[FollowingCount] [int] NULL,
+	[PostsCount] [int] NULL,
+	[CreatedAt] [datetime2](7) NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[RepostsCount] [int] NULL,
+	[Role] [nvarchar](20) NOT NULL,
+	[IsAdmin] [bit] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Username] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Email] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_CommentLikes_UserId_CommentId]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_CommentLikes_UserId_CommentId] ON [dbo].[CommentLikes]
+(
+	[UserId] ASC,
+	[CommentId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Comments_Post]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Comments_Post] ON [dbo].[Comments]
+(
+	[PostId] ASC,
+	[CreatedAt] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Follows_Follower]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Follows_Follower] ON [dbo].[Follows]
+(
+	[FollowerId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Follows_Following]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Follows_Following] ON [dbo].[Follows]
+(
+	[FollowingId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Likes_Post]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Likes_Post] ON [dbo].[Likes]
+(
+	[PostId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Posts_CreatedAt_PostId]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Posts_CreatedAt_PostId] ON [dbo].[Posts]
+(
+	[CreatedAt] DESC,
+	[PostId] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Posts_Feed]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Posts_Feed] ON [dbo].[Posts]
+(
+	[CreatedAt] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Posts_Type]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Posts_Type] ON [dbo].[Posts]
+(
+	[PostType] ASC,
+	[CreatedAt] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Posts_User]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Posts_User] ON [dbo].[Posts]
+(
+	[UserId] ASC,
+	[CreatedAt] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Posts_UserId_CreatedAt_PostId]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Posts_UserId_CreatedAt_PostId] ON [dbo].[Posts]
+(
+	[UserId] ASC,
+	[CreatedAt] DESC,
+	[PostId] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Reposts_Post]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Reposts_Post] ON [dbo].[Reposts]
+(
+	[PostId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Reposts_User]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Reposts_User] ON [dbo].[Reposts]
+(
+	[UserId] ASC,
+	[CreatedAt] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Saves_User]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Saves_User] ON [dbo].[Saves]
+(
+	[UserId] ASC,
+	[CreatedAt] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Saves_UserId_CreatedAt_PostId]    Script Date: 10/29/2026 10:32:23 AM ******/
+CREATE NONCLUSTERED INDEX [IX_Saves_UserId_CreatedAt_PostId] ON [dbo].[Saves]
+(
+	[UserId] ASC,
+	[CreatedAt] DESC,
+	[PostId] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[CommentLikes] ADD  CONSTRAINT [DF_CommentLikes_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Comments] ADD  DEFAULT (getutcdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Follows] ADD  DEFAULT (getutcdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Likes] ADD  DEFAULT (getutcdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[PostImages] ADD  DEFAULT ((0)) FOR [DisplayOrder]
+GO
+ALTER TABLE [dbo].[Posts] ADD  DEFAULT ((0)) FOR [LikesCount]
+GO
+ALTER TABLE [dbo].[Posts] ADD  DEFAULT ((0)) FOR [CommentsCount]
+GO
+ALTER TABLE [dbo].[Posts] ADD  DEFAULT ((0)) FOR [SavesCount]
+GO
+ALTER TABLE [dbo].[Posts] ADD  DEFAULT ((0)) FOR [ViewsCount]
+GO
+ALTER TABLE [dbo].[Posts] ADD  DEFAULT (getutcdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Posts] ADD  DEFAULT (getutcdate()) FOR [UpdatedAt]
+GO
+ALTER TABLE [dbo].[Posts] ADD  DEFAULT ((0)) FOR [RepostsCount]
+GO
+ALTER TABLE [dbo].[Reposts] ADD  DEFAULT (getutcdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Restaurants] ADD  DEFAULT ((0)) FOR [AvgRating]
+GO
+ALTER TABLE [dbo].[Restaurants] ADD  DEFAULT ((0)) FOR [ReviewCount]
+GO
+ALTER TABLE [dbo].[Restaurants] ADD  DEFAULT (getutcdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Reviews] ADD  DEFAULT ((5)) FOR [RatingTaste]
+GO
+ALTER TABLE [dbo].[Reviews] ADD  DEFAULT ((5)) FOR [RatingPrice]
+GO
+ALTER TABLE [dbo].[Reviews] ADD  DEFAULT ((5)) FOR [RatingSpace]
+GO
+ALTER TABLE [dbo].[Reviews] ADD  DEFAULT ((5)) FOR [RatingService]
+GO
+ALTER TABLE [dbo].[Reviews] ADD  DEFAULT ((5)) FOR [RatingOverall]
+GO
+ALTER TABLE [dbo].[Reviews] ADD  DEFAULT (getutcdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Saves] ADD  DEFAULT (N'Mặc định') FOR [CollectionName]
+GO
+ALTER TABLE [dbo].[Saves] ADD  DEFAULT (getutcdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ((0)) FOR [FollowersCount]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ((0)) FOR [FollowingCount]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ((0)) FOR [PostsCount]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT (getutcdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT (getutcdate()) FOR [UpdatedAt]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ((0)) FOR [RepostsCount]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ('user') FOR [Role]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ((0)) FOR [IsAdmin]
+GO
+ALTER TABLE [dbo].[CommentLikes]  WITH CHECK ADD  CONSTRAINT [FK_CommentLikes_Comments] FOREIGN KEY([CommentId])
+REFERENCES [dbo].[Comments] ([CommentId])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[CommentLikes] CHECK CONSTRAINT [FK_CommentLikes_Comments]
+GO
+ALTER TABLE [dbo].[CommentLikes]  WITH CHECK ADD  CONSTRAINT [FK_CommentLikes_Users] FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([UserId])
+GO
+ALTER TABLE [dbo].[CommentLikes] CHECK CONSTRAINT [FK_CommentLikes_Users]
+GO
+ALTER TABLE [dbo].[Comments]  WITH CHECK ADD FOREIGN KEY([ParentId])
+REFERENCES [dbo].[Comments] ([CommentId])
+GO
+ALTER TABLE [dbo].[Comments]  WITH CHECK ADD FOREIGN KEY([PostId])
+REFERENCES [dbo].[Posts] ([PostId])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Comments]  WITH CHECK ADD FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([UserId])
+GO
+ALTER TABLE [dbo].[Follows]  WITH CHECK ADD FOREIGN KEY([FollowerId])
+REFERENCES [dbo].[Users] ([UserId])
+GO
+ALTER TABLE [dbo].[Follows]  WITH CHECK ADD FOREIGN KEY([FollowingId])
+REFERENCES [dbo].[Users] ([UserId])
+GO
+ALTER TABLE [dbo].[Likes]  WITH CHECK ADD FOREIGN KEY([PostId])
+REFERENCES [dbo].[Posts] ([PostId])
+GO
+ALTER TABLE [dbo].[Likes]  WITH CHECK ADD FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([UserId])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[PostImages]  WITH CHECK ADD FOREIGN KEY([PostId])
+REFERENCES [dbo].[Posts] ([PostId])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Posts]  WITH CHECK ADD FOREIGN KEY([RestaurantId])
+REFERENCES [dbo].[Restaurants] ([RestaurantId])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[Posts]  WITH CHECK ADD FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([UserId])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Reposts]  WITH CHECK ADD FOREIGN KEY([PostId])
+REFERENCES [dbo].[Posts] ([PostId])
+GO
+ALTER TABLE [dbo].[Reposts]  WITH CHECK ADD FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([UserId])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD FOREIGN KEY([RestaurantId])
+REFERENCES [dbo].[Restaurants] ([RestaurantId])
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([UserId])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Saves]  WITH CHECK ADD FOREIGN KEY([PostId])
+REFERENCES [dbo].[Posts] ([PostId])
+GO
+ALTER TABLE [dbo].[Saves]  WITH CHECK ADD FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([UserId])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Follows]  WITH CHECK ADD  CONSTRAINT [CK_NoSelf] CHECK  (([FollowerId]<>[FollowingId]))
+GO
+ALTER TABLE [dbo].[Follows] CHECK CONSTRAINT [CK_NoSelf]
+GO
+ALTER TABLE [dbo].[Posts]  WITH CHECK ADD  CONSTRAINT [CK_PostType] CHECK  (([PostType]='location' OR [PostType]='video' OR [PostType]='photo' OR [PostType]='review' OR [PostType]='recipe'))
+GO
+ALTER TABLE [dbo].[Posts] CHECK CONSTRAINT [CK_PostType]
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD CHECK  (([RatingOverall]>=(1) AND [RatingOverall]<=(5)))
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD CHECK  (([RatingPrice]>=(1) AND [RatingPrice]<=(5)))
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD CHECK  (([RatingSpace]>=(1) AND [RatingSpace]<=(5)))
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD CHECK  (([RatingService]>=(1) AND [RatingService]<=(5)))
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD CHECK  (([RatingTaste]>=(1) AND [RatingTaste]<=(5)))
+GO
+USE [master]
+GO
+ALTER DATABASE [FoodieDB] SET  READ_WRITE 
+GO

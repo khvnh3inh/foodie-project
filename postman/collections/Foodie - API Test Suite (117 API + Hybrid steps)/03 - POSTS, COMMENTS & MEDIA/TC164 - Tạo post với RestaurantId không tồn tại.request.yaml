@@ -1,0 +1,27 @@
+$kind: http-request
+description: "Test case TC164. Expected HTTP 400. "
+url: "{{baseUrl}}/api/posts"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "title": "TC164 invalid restaurant",
+      "content": "Invalid restaurant",
+      "postType": "review",
+      "restaurantId": 2147483647
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC164 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 5000

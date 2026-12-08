@@ -1,0 +1,33 @@
+$kind: http-request
+description: "Test case TC193. Expected HTTP 400. Requires fixture: postId"
+url: "{{baseUrl}}/api/posts/{{postId}}/images/upload"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "base64": "not_base64",
+      "mimeType": "image/jpeg",
+      "fileName": "invalid.jpg"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("postId")) {
+        console.warn("TC193 skipped: thiếu fixture environment: postId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC193 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 26000

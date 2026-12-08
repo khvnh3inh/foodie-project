@@ -1,0 +1,17 @@
+$kind: http-request
+description: GET /api/posts/feed?type=following
+url: "{{baseUrl}}/api/posts/feed?type=following"
+method: GET
+queryParams:
+  type: following
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC123 - HTTP status mong đợi: 401", function () {
+          pm.response.to.have.status(401);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 7000

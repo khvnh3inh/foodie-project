@@ -1,0 +1,22 @@
+$kind: http-request
+name: TC136 - Tải trang recipe tiếp theo bằng cursor (API step only)
+description: Lấy page đầu limit=2; dùng nextCursor ở request thứ hai để đối chiếu UI.
+url: "{{baseUrl}}/api/posts/feed?type=recipe&limit=2"
+method: GET
+queryParams:
+  type: recipe
+  limit: "2"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC136 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 8000

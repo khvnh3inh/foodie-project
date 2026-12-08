@@ -1,0 +1,29 @@
+$kind: http-request
+name: TC090 - Kiểm tra phản hồi đăng nhập không trả PasswordHash
+description: "Test case TC090. Expected HTTP 200. "
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "{{userUsername}}",
+      "password": "{{userPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC090 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+      const j=pm.response.json(); pm.test("Không trả PasswordHash",()=>pm.expect(JSON.stringify(j).toLowerCase()).not.to.include("passwordhash"));
+    language: text/javascript
+order: 1000

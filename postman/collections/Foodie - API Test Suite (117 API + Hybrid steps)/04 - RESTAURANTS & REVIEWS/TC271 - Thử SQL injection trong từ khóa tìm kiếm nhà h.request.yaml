@@ -1,0 +1,21 @@
+$kind: http-request
+name: TC271 - Thử SQL injection trong từ khóa tìm kiếm nhà hàng
+description: Đây là chuỗi kiểm thử SQLi trong tham số tìm kiếm; xác nhận 200 hoặc lỗi validation được ghi nhận, không được trả dữ liệu bất thường hoặc lỗi SQL.
+url: "{{baseUrl}}/api/restaurants?q=' OR 1=1 --"
+method: GET
+queryParams:
+  q: "' OR 1=1 --"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC271 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 38000

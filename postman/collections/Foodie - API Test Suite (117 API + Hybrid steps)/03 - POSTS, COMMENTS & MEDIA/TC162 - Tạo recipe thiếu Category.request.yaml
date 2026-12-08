@@ -1,0 +1,29 @@
+$kind: http-request
+description: "Test case TC162. Expected HTTP 201. "
+url: "{{baseUrl}}/api/posts"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "title": "TC162 no category",
+      "content": "Recipe without category",
+      "postType": "recipe"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC162 - HTTP status mong đợi: 201", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 4000

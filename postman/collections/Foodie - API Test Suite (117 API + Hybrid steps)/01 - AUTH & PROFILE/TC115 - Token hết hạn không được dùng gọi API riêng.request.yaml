@@ -1,0 +1,25 @@
+$kind: http-request
+name: TC115 - Token hết hạn không được dùng gọi API riêng tư
+description: expiredToken phải là JWT hết hạn thực sự; fake token chỉ kiểm tra invalid-token, không chứng minh expiry.
+url: "{{baseUrl}}/api/users/profile"
+method: GET
+headers:
+  Authorization: Bearer {{expiredToken}}
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("expiredToken")) {
+        console.warn("TC115 skipped: thiếu fixture environment: expiredToken");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC115 - HTTP status mong đợi: 401", function () {
+          pm.response.to.have.status(401);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 8000

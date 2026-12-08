@@ -1,0 +1,417 @@
+﻿        /* ===== MODAL: POST DETAIL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(28,24,18,.5);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+            .modal-overlay.open {
+                display: flex;
+            }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 12px;
+            left: calc(100% - 44px);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--cream2);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            z-index: 10;
+            margin: 12px 12px 0 auto;
+        }
+
+        .modal-content {
+            padding: 0 24px 24px;
+        }
+
+        .comment-box {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .comment-input {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-family: var(--sans);
+            font-size: 13px;
+            color: var(--ink);
+            outline: none;
+            resize: none;
+        }
+
+            .comment-input:focus {
+                border-color: var(--orange);
+            }
+
+        .comment-send {
+            padding: 9px 16px;
+            border-radius: 10px;
+            background: var(--orange);
+            color: white;
+            border: none;
+            font-family: var(--sans);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .comment-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+            .comment-item:last-child {
+                border-bottom: none;
+            }
+
+        .comment-text {
+            font-size: 13px;
+            color: var(--ink2);
+            line-height: 1.5;
+            margin-top: 2px;
+        }
+
+        .comment-time {
+            font-size: 11px;
+            color: var(--ink4);
+            margin-top: 3px;
+        }
+
+        .modal-comment-composer {
+            border-top: 1px solid var(--border);
+            align-items: flex-start;
+        }
+
+        .comment-compose-fields {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .comment-compose-fields .comment-input {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 42px;
+            max-height: 180px;
+            line-height: 1.45;
+        }
+
+        .comment-send:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .comment-feedback {
+            min-height: 0;
+            margin-top: 4px;
+            font-size: 11px;
+            line-height: 1.4;
+            color: var(--ink3);
+        }
+
+        .comment-feedback:empty {
+            display: none;
+        }
+
+        .comment-feedback.error {
+            color: #b42318;
+        }
+
+        .comment-feedback.success {
+            color: var(--green, #2D6A4F);
+        }
+
+        .comment-login-prompt,
+        .comment-retry {
+            padding: 9px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--cream, #fff);
+            color: var(--ink2);
+            font: 13px var(--sans);
+            cursor: pointer;
+        }
+
+        .comment-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .comment-like-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 6px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--ink4);
+            font: 11px var(--sans);
+            line-height: 1.2;
+            cursor: pointer;
+        }
+
+        .comment-like-btn:hover {
+            background: rgba(206, 77, 86, .08);
+            color: #ce4d56;
+        }
+
+        .comment-like-btn.is-liked {
+            color: #ce4d56;
+        }
+
+        .comment-like-btn:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .comment-like-icon {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .comment-author-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
+            line-height: 1.35;
+        }
+
+        .comment-author-name {
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .comment-author-username {
+            color: var(--ink4);
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .comment-author-link {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .comment-author-link strong {
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+
+/* ===== COMMENT REPLIES: threaded replies use the existing Foodie look ===== */
+.comment-node { min-width: 0; }
+.comment-replies { margin-left: 20px; padding-left: 12px; border-left: 2px solid rgba(200, 90, 30, .16); }
+.comment-replies:empty { display: none; }
+.comment-node-reply > .comment-item { padding-top: 8px; padding-bottom: 8px; }
+.comment-node-reply .comment-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-reply-btn { border: 0; padding: 3px 5px; border-radius: 7px; background: transparent; color: var(--ink3); font: 11px var(--sans); cursor: pointer; }
+.comment-reply-btn:hover { color: var(--orange); background: rgba(200, 90, 30, .08); }
+.comment-reply-composer { margin: 0 0 10px 42px; padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: rgba(247, 241, 232, .55); }
+.comment-reply-input { display: block; width: 100%; box-sizing: border-box; min-height: 54px; background: #fff; }
+.comment-reply-form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.comment-reply-cancel { border: 0; border-radius: 8px; padding: 7px 11px; background: transparent; color: var(--ink3); font: 12px var(--sans); cursor: pointer; }
+.comment-reply-send { padding: 7px 12px; font-size: 12px; }
+.comment-reply-send:disabled { opacity: .6; cursor: wait; }
+.comment-reply-composer .comment-feedback:empty { display: none; }
+.comment-time { display: inline; margin-top: 0; white-space: nowrap; }
+@media (max-width: 520px) { .comment-replies { margin-left: 12px; padding-left: 8px; } .comment-reply-composer { margin-left: 8px; } }
+
+
+/* ===== COMMENT UI POLISH (chỉ thay đổi giao diện, giữ nguyên cấu trúc HTML/JS) ===== */
+#modal-comments-list { display: flex; flex-direction: column; gap: 2px; }
+
+/* Mỗi bình luận là một "bong bóng" mềm, bỏ đường kẻ ngang cũ */
+.comment-item { padding: 8px 0; border-bottom: 0; gap: 10px; align-items: flex-start; }
+.comment-item > :first-child { flex-shrink: 0; }
+.comment-body {
+    background: var(--cream, #FAF7F2);
+    border: 1px solid var(--cream3, #EAE3D8);
+    border-radius: 4px 16px 16px 16px;
+    padding: 9px 14px 6px;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+.comment-item:hover .comment-body { border-color: var(--border); background: #fff; }
+.comment-node-reply > .comment-item { padding: 6px 0; }
+.comment-node-reply > .comment-item .comment-body { background: #fff; border-color: var(--cream3, #EAE3D8); }
+
+.comment-author-line { gap: 2px 7px; }
+.comment-author-name,
+.comment-author-link strong { font-size: 13px; font-weight: 600; letter-spacing: .005em; }
+.comment-author-link:hover strong { color: var(--orange); }
+.comment-author-username { font-size: 11.5px; color: var(--ink4); }
+.comment-time { font-size: 11px; color: var(--ink4); margin-left: auto; }
+
+.comment-text {
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink2);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Hàng hành động: Thích / Trả lời dạng nút nhỏ */
+.comment-actions { gap: 4px; margin: 6px -6px 0; padding-top: 4px; border-top: 1px dashed var(--cream3, #EAE3D8); }
+.comment-like-btn,
+.comment-reply-btn {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font: 500 11.5px var(--sans);
+    color: var(--ink3);
+    transition: background-color .15s ease, color .15s ease, transform .1s ease;
+}
+.comment-like-btn:active,
+.comment-reply-btn:active { transform: scale(.95); }
+.comment-reply-btn:hover { color: var(--orange); background: var(--orange-pale, #FFF0E6); }
+.comment-like-btn:hover { color: #ce4d56; background: var(--red-pale, #FEF0F0); }
+.comment-like-btn.is-liked { color: #ce4d56; background: var(--red-pale, #FEF0F0); }
+.comment-like-btn.is-liked .comment-like-icon { animation: commentLikePop .28s ease; }
+.comment-like-icon { font-size: 13px; }
+.comment-like-btn:focus-visible,
+.comment-reply-btn:focus-visible,
+.comment-reply-cancel:focus-visible,
+.comment-send:focus-visible { outline: 2px solid var(--orange2, #E87040); outline-offset: 2px; }
+
+/* Cây trả lời: đường nối cong từ bình luận cha xuống từng câu trả lời */
+.comment-replies {
+    margin-left: 16px;
+    padding-left: 18px;
+    border-left: 2px solid var(--cream3, #EAE3D8);
+}
+.comment-node-reply { position: relative; }
+.comment-node-reply::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 0;
+    width: 14px;
+    height: 24px;
+    border-left: 0;
+    border-bottom: 2px solid var(--cream3, #EAE3D8);
+    border-bottom-left-radius: 10px;
+    pointer-events: none;
+}
+.comment-replies > .comment-node-reply:last-child { position: relative; }
+/* Câu trả lời mới chèn vào sẽ hiện ra nhẹ nhàng */
+.comment-node-reply { animation: commentFadeIn .22s ease both; }
+
+/* Ô soạn câu trả lời */
+.comment-reply-composer {
+    margin: 2px 0 10px 42px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(28, 24, 18, .06);
+    animation: commentFadeIn .18s ease both;
+}
+.comment-reply-composer:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(200, 90, 30, .1); }
+.comment-reply-input { border: 0; border-radius: 8px; padding: 6px 8px; min-height: 56px; background: transparent; }
+.comment-reply-input:focus { border: 0; }
+.comment-reply-form-actions { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--cream3, #EAE3D8); }
+.comment-reply-cancel { border-radius: 999px; padding: 6px 12px; }
+.comment-reply-cancel:hover { background: var(--cream2, #F2EDE4); color: var(--ink2); }
+.comment-reply-send { border-radius: 999px; padding: 6px 16px; font-weight: 500; }
+
+/* Ô viết bình luận chính */
+.modal-comment-composer { gap: 10px; align-items: flex-start; }
+.modal-comment-composer .comment-input {
+    border-radius: 14px;
+    border-color: var(--border);
+    background: var(--cream, #FAF7F2);
+    padding: 10px 14px;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.modal-comment-composer .comment-input:focus {
+    background: #fff;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(200, 90, 30, .1);
+}
+.comment-send { border-radius: 999px; padding: 9px 18px; font-weight: 500; transition: background-color .15s ease, transform .1s ease; }
+.comment-send:hover:not(:disabled) { background: var(--orange2, #E87040); }
+.comment-send:active:not(:disabled) { transform: scale(.97); }
+.comment-login-prompt,
+.comment-retry { border-radius: 999px; transition: border-color .15s ease, color .15s ease; }
+.comment-login-prompt:hover,
+.comment-retry:hover { border-color: var(--orange); color: var(--orange); }
+.comment-empty { text-align: center; padding: 18px 0 !important; }
+
+@keyframes commentFadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes commentLikePop { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+    .comment-node-reply, .comment-reply-composer, .comment-like-btn.is-liked .comment-like-icon { animation: none; }
+}
+@media (max-width: 520px) {
+    .comment-body { padding: 8px 11px 5px; }
+    .comment-replies { margin-left: 12px; padding-left: 12px; }
+    .comment-node-reply::before { left: -12px; width: 10px; }
+    .comment-reply-composer { margin-left: 0; }
+    .comment-time { margin-left: 0; }
+}
+
+/* ===== MODAL RỘNG (trang chi tiết nhà hàng) ===== */
+.modal.modal-wide { max-width: 1040px; max-height: 92vh; }
+.modal.modal-wide .modal-content { padding: 0; }
+.modal.modal-wide .modal-close {
+    left: auto;
+    margin: 12px 12px -44px auto; /* nổi lên trên ảnh bìa, không đẩy nội dung xuống */
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow);
+}
+@media (max-width: 560px) {
+    .modal-overlay:has(.modal-wide) { padding: 0; }
+    .modal.modal-wide { max-height: 100vh; height: 100%; border-radius: 0; }
+}
+
+/* ===== THƯ VIỆN ẢNH TRONG BÀI VIẾT (modal bài viết) =====
+   Khung cố định + object-fit: cover, bấm vào ảnh để xem lớn. */
+.pm-gallery { margin: 12px 0 14px; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; gap: 4px; background: var(--cream2); }
+.pm-img { position: relative; display: block; padding: 0; border: 0; background: var(--cream2); cursor: zoom-in; overflow: hidden; min-width: 0; }
+.pm-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.pm-img:hover img { transform: scale(1.03); }
+.pm-main { width: 100%; aspect-ratio: 16 / 10; max-height: 420px; }
+.pm-g2 { flex-direction: row; }
+.pm-g2 .pm-img { flex: 1 1 0; aspect-ratio: 4 / 5; max-height: 360px; }
+.pm-thumbs { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 4px; }
+.pm-thumb { aspect-ratio: 1 / 1; }
+@media (max-width: 520px) {
+    .pm-main { aspect-ratio: 4 / 3; }
+}

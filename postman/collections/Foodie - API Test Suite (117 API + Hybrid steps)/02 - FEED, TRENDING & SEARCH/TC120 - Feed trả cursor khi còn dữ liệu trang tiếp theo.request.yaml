@@ -1,0 +1,22 @@
+$kind: http-request
+description: GET /api/posts/feed?type=foryou&limit=1
+url: "{{baseUrl}}/api/posts/feed?type=foryou&limit=1"
+method: GET
+queryParams:
+  type: foryou
+  limit: "1"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC120 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+      const j=pm.response.json(); pm.test("Có cursor khi fixture đủ dữ liệu",()=>pm.expect(j.nextCursor).to.be.a("string").and.not.empty);
+    language: text/javascript
+order: 5000

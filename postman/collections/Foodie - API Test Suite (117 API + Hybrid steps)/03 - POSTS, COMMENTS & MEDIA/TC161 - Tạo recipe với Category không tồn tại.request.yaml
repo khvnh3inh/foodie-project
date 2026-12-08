@@ -1,0 +1,27 @@
+$kind: http-request
+description: "Test case TC161. Expected HTTP 400. "
+url: "{{baseUrl}}/api/posts"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "title": "TC161 bad category",
+      "content": "Invalid category",
+      "postType": "recipe",
+      "category": "not-a-real-category"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC161 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 3000

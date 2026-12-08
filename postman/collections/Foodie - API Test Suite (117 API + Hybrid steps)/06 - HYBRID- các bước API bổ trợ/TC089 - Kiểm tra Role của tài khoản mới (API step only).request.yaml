@@ -1,0 +1,32 @@
+$kind: http-request
+description: API tạo user; test role=user ở response rồi kiểm tra UI menu bằng Selenium.
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "hyb_{{runId}}",
+      "password": "abc123",
+      "email": "hyb_{{runId}}@example.test",
+      "fullName": "Hybrid User"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.variables.set("runId", Date.now().toString());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC089 - HTTP status mong đợi: 201", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 1000

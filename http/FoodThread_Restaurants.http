@@ -1,0 +1,144 @@
+@baseUrl = https://localhost:44361
+@token = REPLACE_WITH_JWT_TOKEN
+@restaurantId = 1
+
+### Search public restaurants (camelCase DTO + paging)
+GET {{baseUrl}}/api/restaurants?q=pho&sort=rating&page=1&limit=20
+Accept: application/json
+
+### Search with filters and Vietnam-server open status
+GET {{baseUrl}}/api/restaurants?cuisine=Vietnamese&tag=giá%20rẻ&minRating=4&maxPrice=100000&openNow=true&sort=reviews&page=1&limit=20
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Sort by distance requires both coordinates
+GET {{baseUrl}}/api/restaurants?sort=distance&lat=21.0285&lng=105.8542&page=1&limit=20
+Accept: application/json
+
+### Restaurant details
+GET {{baseUrl}}/api/restaurants/{{restaurantId}}
+Accept: application/json
+
+### Restaurant reviews
+GET {{baseUrl}}/api/restaurants/{{restaurantId}}/reviews?page=1&limit=20
+Accept: application/json
+
+### Nearby - normal coordinates
+GET {{baseUrl}}/api/restaurants/nearby?lat=21.0285&lng=105.8542&radius=5&limit=20
+Accept: application/json
+
+### Nearby - boundary coordinate values (must not fail ACOS domain)
+GET {{baseUrl}}/api/restaurants/nearby?lat=90&lng=180&radius=50&limit=20
+Accept: application/json
+
+### Featured for right sidebar
+GET {{baseUrl}}/api/restaurants/featured?limit=3
+Accept: application/json
+
+### Upsert review: requires JWT; second call updates the same user/restaurant review
+POST {{baseUrl}}/api/restaurants/review
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "restaurantId": {{restaurantId}},
+  "ratingTaste": 4,
+  "ratingPrice": 5,
+  "ratingSpace": 4,
+  "ratingService": 5,
+  "content": "Review được ghi vào database thật.",
+  "visitedAt": "2026-10-28"
+}
+
+### Submit restaurant + four ratings atomically; user-created restaurant is public immediately (approved)
+POST {{baseUrl}}/api/restaurants/submit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Quán thử API",
+  "address": "12 Đường Thử API, Hà Nội",
+  "city": "Hà Nội",
+  "district": "Hoàn Kiếm",
+  "cuisine": "Vietnamese",
+  "phone": "0900000000",
+  "openingHours": "07:00–22:00",
+  "openTime": "07:00:00",
+  "closeTime": "22:00:00",
+  "priceMin": 30000,
+  "priceMax": 100000,
+  "priceRange": "30k-100k",
+  "latitude": 21.0285,
+  "longitude": 105.8542,
+  "coverImageUrl": null,
+  "ratingTaste": 4,
+  "ratingPrice": 4,
+  "ratingSpace": 5,
+  "ratingService": 4,
+  "content": "Đánh giá kiểm thử."
+}
+
+### Admin: list all restaurants including pending/rejected
+GET {{baseUrl}}/api/admin/restaurants
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Admin: create restaurant (coordinates required)
+POST {{baseUrl}}/api/admin/restaurants
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Nhà hàng do admin thêm",
+  "address": "25 Phố Mới",
+  "city": "Hà Nội",
+  "latitude": 21.0285,
+  "longitude": 105.8542,
+  "cuisine": "Vietnamese",
+  "openingHours": "08:00–22:00",
+  "openTime": "08:00:00",
+  "closeTime": "22:00:00",
+  "priceMin": 40000,
+  "priceMax": 150000,
+  "isActive": true,
+  "tags": ["gia đình", "món Việt"]
+}
+
+### Admin: update a restaurant (coordinates still required)
+PUT {{baseUrl}}/api/admin/restaurants/{{restaurantId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Tên đã cập nhật",
+  "address": "Địa chỉ đã cập nhật",
+  "city": "Hà Nội",
+  "latitude": 21.0285,
+  "longitude": 105.8542,
+  "isActive": true,
+  "tags": ["đã cập nhật"]
+}
+
+### Admin: approve a pending restaurant
+POST {{baseUrl}}/api/admin/restaurants/{{restaurantId}}/approve
+Authorization: Bearer {{token}}
+
+### Admin: reject a restaurant
+POST {{baseUrl}}/api/admin/restaurants/{{restaurantId}}/reject
+Authorization: Bearer {{token}}
+
+### Admin: delete restaurant and its reviews
+DELETE {{baseUrl}}/api/admin/restaurants/{{restaurantId}}
+Authorization: Bearer {{token}}
+
+### Review posts (nhiều bài Posts type=review + ảnh) của một nhà hàng
+GET {{baseUrl}}/api/restaurants/{{restaurantId}}/review-posts?page=1&limit=10
+Accept: application/json
+
+### Cuisines (chỉ quán active+approved)
+GET {{baseUrl}}/api/restaurants/cuisines?limit=8
+Accept: application/json
+
+### Featured có tọa độ người dùng (có distanceKm) / không có (không có distanceKm)
+GET {{baseUrl}}/api/restaurants/featured?lat=16.0471&lng=108.2068&limit=3
+Accept: application/json

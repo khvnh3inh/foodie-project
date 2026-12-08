@@ -1,0 +1,20 @@
+$kind: http-request
+description: "Test case TC199. Expected HTTP 200. "
+url: "{{baseUrl}}/api/restaurants?minRating=0"
+method: GET
+queryParams:
+  minRating: "0"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC199 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 4000

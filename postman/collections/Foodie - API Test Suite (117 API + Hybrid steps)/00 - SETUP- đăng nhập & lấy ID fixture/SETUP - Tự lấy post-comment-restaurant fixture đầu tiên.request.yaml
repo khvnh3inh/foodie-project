@@ -1,0 +1,19 @@
+$kind: http-request
+name: SETUP - Tự lấy post/comment/restaurant fixture đầu tiên (nếu có)
+url: "{{baseUrl}}/api/posts/feed?type=foryou&limit=10"
+method: GET
+headers:
+  Authorization: Bearer {{userToken}}
+queryParams:
+  type: foryou
+  limit: "10"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Feed setup HTTP 200",()=>pm.response.to.have.status(200));
+      const j=pm.response.json(); const a=j.data || [];
+      if(a.length){ const p=a[0]; pm.environment.set("postId",String(p.id || p.postId || "")); }
+      if(a.length>1){ const p=a.find(x=>String(x.author?.userId || x.userId || "")!==String(pm.environment.get("userId"))); if(p) pm.environment.set("otherPostId",String(p.id || p.postId || "")); }
+      console.log("postId",pm.environment.get("postId"),"otherPostId",pm.environment.get("otherPostId"));
+    language: text/javascript
+order: 4000

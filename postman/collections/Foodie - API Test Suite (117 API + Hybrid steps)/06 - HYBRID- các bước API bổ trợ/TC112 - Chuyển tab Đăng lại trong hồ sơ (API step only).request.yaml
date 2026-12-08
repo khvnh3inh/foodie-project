@@ -1,0 +1,20 @@
+$kind: http-request
+description: API đối chiếu danh sách tab Đăng lại trong hồ sơ.
+url: "{{baseUrl}}/api/posts/reposts/user/{{userId}}"
+method: GET
+headers:
+  Authorization: Bearer {{userToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC112 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 4000

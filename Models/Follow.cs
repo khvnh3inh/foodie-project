@@ -14,4 +14,15 @@ namespace FoodieProject.Models
         public bool IsFollowing { get; set; }
         public string Message { get; set; }
     }
+
+    public class FollowUserDto
+    {
+        public int UserId { get; set; }
+        public string Username { get; set; }
+        public string FullName { get; set; }
+        public string AvatarUrl { get; set; }
+        public string Bio { get; set; }
+        public bool IsFollowing { get; set; }   // người đang xem có theo dõi người này không
+        public bool IsMe { get; set; }          // chính là người đang xem
+    }
 }

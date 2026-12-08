@@ -1,0 +1,34 @@
+$kind: http-request
+description: "Test case TC165. Expected HTTP 400. Requires fixture: pendingRestaurantId"
+url: "{{baseUrl}}/api/posts"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "title": "TC165 private restaurant",
+      "content": "Private restaurant",
+      "postType": "review",
+      "restaurantId": "{{pendingRestaurantId}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("pendingRestaurantId")) {
+        console.warn("TC165 skipped: thiếu fixture environment: pendingRestaurantId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC165 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 6000

@@ -1,0 +1,23 @@
+$kind: http-request
+name: TC133 - Kiểm tra sắp xếp công thức mới nhất (API step only)
+description: Query type=recipe&sort=latest; đối chiếu UI tab Công thức.
+url: "{{baseUrl}}/api/posts/feed?type=recipe&sort=latest&limit=20"
+method: GET
+queryParams:
+  type: recipe
+  sort: latest
+  limit: "20"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC133 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 6000

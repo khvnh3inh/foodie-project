@@ -1,0 +1,33 @@
+$kind: http-request
+description: "Test case TC171. Expected HTTP 400. Requires fixture: postId"
+url: "{{baseUrl}}/api/posts/{{postId}}/images/upload"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "base64": "aGVsbG8=",
+      "mimeType": "text/plain",
+      "fileName": "bad.txt"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("postId")) {
+        console.warn("TC171 skipped: thiếu fixture environment: postId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC171 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 11000

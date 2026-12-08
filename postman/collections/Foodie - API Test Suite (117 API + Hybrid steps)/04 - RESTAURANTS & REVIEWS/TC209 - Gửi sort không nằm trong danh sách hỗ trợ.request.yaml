@@ -1,0 +1,17 @@
+$kind: http-request
+description: "Test case TC209. Expected HTTP 400. "
+url: "{{baseUrl}}/api/restaurants?sort=unsupported"
+method: GET
+queryParams:
+  sort: unsupported
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC209 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 12000

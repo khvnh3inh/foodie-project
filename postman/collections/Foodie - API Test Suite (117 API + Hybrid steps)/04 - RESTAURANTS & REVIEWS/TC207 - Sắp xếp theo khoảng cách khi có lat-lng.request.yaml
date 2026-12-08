@@ -1,0 +1,23 @@
+$kind: http-request
+name: TC207 - Sắp xếp theo khoảng cách khi có lat/lng
+description: "Test case TC207. Expected HTTP 200. "
+url: "{{baseUrl}}/api/restaurants?sort=distance&lat=10.7769&lng=106.7009"
+method: GET
+queryParams:
+  sort: distance
+  lat: "10.7769"
+  lng: "106.7009"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC207 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 10000

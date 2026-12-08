@@ -1,0 +1,17 @@
+$kind: http-request
+description: "Test case TC213. Expected HTTP 400. "
+url: "{{baseUrl}}/api/restaurants?lat=10.7769"
+method: GET
+queryParams:
+  lat: "10.7769"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC213 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 16000

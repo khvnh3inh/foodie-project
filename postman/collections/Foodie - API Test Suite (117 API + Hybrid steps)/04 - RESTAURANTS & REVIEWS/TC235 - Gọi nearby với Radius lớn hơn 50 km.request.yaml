@@ -1,0 +1,19 @@
+$kind: http-request
+description: "Test case TC235. Expected HTTP 400. "
+url: "{{baseUrl}}/api/restaurants/nearby?lat=10.7769&lng=106.7009&radius=51"
+method: GET
+queryParams:
+  lat: "10.7769"
+  lng: "106.7009"
+  radius: "51"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC235 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 37000

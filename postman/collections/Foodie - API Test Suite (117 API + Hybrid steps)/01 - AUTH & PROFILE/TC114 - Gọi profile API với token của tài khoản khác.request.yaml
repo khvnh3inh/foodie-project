@@ -1,0 +1,27 @@
+$kind: http-request
+description: "Test case TC114. Expected HTTP 200. Requires fixture: otherUserToken"
+url: "{{baseUrl}}/api/users/profile"
+method: GET
+headers:
+  Authorization: Bearer {{otherUserToken}}
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("otherUserToken")) {
+        console.warn("TC114 skipped: thiếu fixture environment: otherUserToken");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC114 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 7000

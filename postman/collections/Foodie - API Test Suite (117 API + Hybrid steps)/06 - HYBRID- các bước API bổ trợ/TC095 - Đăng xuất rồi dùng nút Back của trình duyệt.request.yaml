@@ -1,0 +1,16 @@
+$kind: http-request
+name: TC095 - Đăng xuất rồi dùng nút Back của trình duyệt (API step only)
+description: Chạy sau khi đã logout trên UI và xóa token khỏi header; xác nhận API riêng tư trả 401.
+url: "{{baseUrl}}/api/users/profile"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC095 - HTTP status mong đợi: 401", function () {
+          pm.response.to.have.status(401);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 2000

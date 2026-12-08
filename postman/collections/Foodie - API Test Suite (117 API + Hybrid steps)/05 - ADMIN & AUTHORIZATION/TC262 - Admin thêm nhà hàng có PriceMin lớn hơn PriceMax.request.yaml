@@ -1,0 +1,43 @@
+$kind: http-request
+description: "Test case TC262. Expected HTTP 400. "
+url: "{{baseUrl}}/api/admin/restaurants"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+body:
+  type: json
+  content: |-
+    {
+      "name": "TC262 price invalid",
+      "address": "123 Test Street",
+      "city": "Ho Chi Minh City",
+      "district": "District 1",
+      "latitude": 10.7769,
+      "longitude": 106.7009,
+      "phone": "0900000000",
+      "openingHours": "08:00-22:00",
+      "openTime": "08:00:00",
+      "closeTime": "22:00:00",
+      "cuisine": "Vietnamese",
+      "coverImageUrl": "",
+      "priceRange": "50k-100k",
+      "priceMin": 100000,
+      "priceMax": 50000,
+      "isActive": true,
+      "tags": [
+        "test",
+        "foodie"
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC262 - HTTP status mong đợi: 400", function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 22000

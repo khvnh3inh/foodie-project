@@ -1,0 +1,177 @@
+﻿        /* ===== PAGE: WRITE POST ===== */
+        .write-page {
+            max-width: 600px;
+            padding: 28px;
+        }
+
+        .write-header {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .write-sub {
+            font-size: 14px;
+            color: var(--ink3);
+            margin-bottom: 24px;
+        }
+
+        .write-type-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .write-type-btn {
+            border-radius: 12px;
+            padding: 14px 10px;
+            border: 1.5px solid var(--border);
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            transition: all .15s;
+        }
+
+            .write-type-btn:hover, .write-type-btn.active {
+                border-color: var(--orange);
+                background: var(--orange-pale);
+            }
+
+        .write-type-icon {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .write-type-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .write-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .write-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 5px;
+        }
+
+        .write-input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: var(--sans);
+            font-size: 14px;
+            color: var(--ink);
+            outline: none;
+            background: white;
+            transition: border-color .15s;
+        }
+
+            .write-input:focus {
+                border-color: var(--orange);
+            }
+
+        .write-textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: var(--sans);
+            font-size: 14px;
+            color: var(--ink);
+            outline: none;
+            background: white;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color .15s;
+        }
+
+            .write-textarea:focus {
+                border-color: var(--orange);
+            }
+
+        .write-upload {
+            border: 1.5px dashed var(--border2);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+            .write-upload:hover {
+                border-color: var(--orange);
+                background: var(--orange-pale);
+            }
+
+        .write-upload-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .write-upload-text {
+            font-size: 13px;
+            color: var(--ink3);
+        }
+
+        .write-submit-row {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            padding-top: 8px;
+        }
+
+        .btn-cancel {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: white;
+            font-family: var(--sans);
+            font-size: 14px;
+            color: var(--ink2);
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            padding: 10px 24px;
+            border-radius: 10px;
+            background: var(--orange);
+            color: white;
+            border: none;
+            font-family: var(--sans);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity .15s;
+        }
+
+            .btn-submit:hover {
+                opacity: .85;
+            }
+
+        .star-picker {
+            display: flex;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+            .star-picker span {
+                font-size: 24px;
+                transition: transform .1s;
+                user-select: none;
+            }
+
+                .star-picker span:hover {
+                    transform: scale(1.2);
+                }
+

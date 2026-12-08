@@ -1,0 +1,15 @@
+$kind: http-request
+description: "Test case TC105. Expected HTTP 404. "
+url: "{{baseUrl}}/api/users/profile/{{missingUserId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC105 - HTTP status mong đợi: 404", function () {
+          pm.response.to.have.status(404);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 6000

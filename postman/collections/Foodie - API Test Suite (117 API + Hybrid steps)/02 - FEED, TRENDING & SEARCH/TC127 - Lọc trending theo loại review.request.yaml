@@ -1,0 +1,21 @@
+$kind: http-request
+description: "Test case TC127. Expected HTTP 200. "
+url: "{{baseUrl}}/api/posts/trending?range=week&type=review"
+method: GET
+queryParams:
+  range: week
+  type: review
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC127 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 11000

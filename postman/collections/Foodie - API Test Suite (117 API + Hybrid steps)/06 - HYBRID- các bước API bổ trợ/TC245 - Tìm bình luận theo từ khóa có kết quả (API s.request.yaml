@@ -1,0 +1,25 @@
+$kind: http-request
+name: TC245 - Tìm bình luận theo từ khóa có kết quả (API step only)
+description: Query q=<từ khóa>; đối chiếu danh sách comment trên UI admin.
+url: "{{baseUrl}}/api/admin/comments?page=1&limit=20&q={{commentKeyword}}"
+method: GET
+headers:
+  Authorization: Bearer {{adminToken}}
+queryParams:
+  page: "1"
+  limit: "20"
+  q: "{{commentKeyword}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC245 - HTTP status mong đợi: 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 17000

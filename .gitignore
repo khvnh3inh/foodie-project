@@ -1,0 +1,63 @@
+# ── Visual Studio / .NET ──────────────────────────────────────────────
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+*.pdb
+*.cache
+*.log
+*.tmp
+*.tlog
+
+# NuGet (khôi phục bằng nuget restore / build trong Visual Studio)
+packages/
+*.nupkg
+!.nuget/packages.config
+
+# Kiểm thử, phân tích
+TestResults/
+*.VisualState.xml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+.idea/
+
+# Publish / deploy (có thể chứa thông tin đăng nhập)
+PublishScripts/
+*.pubxml
+*.pubxml.user
+*.publishproj
+*.PublishSettings
+
+# ── Secret & cấu hình cục bộ (KHÔNG commit) ───────────────────────────
+secrets.config
+**/secrets.config
+*.secrets.config
+.env
+.env.*
+*.pfx
+*.snk
+
+# ── Dữ liệu người dùng tải lên (ảnh bài viết, ...) ─────────────────────
+# Thư mục được code tự tạo khi upload (Directory.CreateDirectory).
+Uploads/
+App_Data/*.mdf
+App_Data/*.ldf
+
+# ── Hệ điều hành / editor ─────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+*.swp

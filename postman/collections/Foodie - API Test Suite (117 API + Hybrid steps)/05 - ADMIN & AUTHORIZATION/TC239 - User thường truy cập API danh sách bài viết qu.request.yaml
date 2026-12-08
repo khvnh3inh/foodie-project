@@ -1,0 +1,18 @@
+$kind: http-request
+name: TC239 - User thường truy cập API danh sách bài viết quản trị
+description: "Test case TC239. Expected HTTP 403. "
+url: "{{baseUrl}}/api/admin/posts"
+method: GET
+headers:
+  Authorization: Bearer {{userToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("TC239 - HTTP status mong đợi: 403", function () {
+          pm.response.to.have.status(403);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 4000

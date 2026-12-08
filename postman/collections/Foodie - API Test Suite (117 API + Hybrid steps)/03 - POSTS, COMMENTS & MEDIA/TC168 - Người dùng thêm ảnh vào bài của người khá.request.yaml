@@ -1,0 +1,33 @@
+$kind: http-request
+name: TC168 - Người dùng thêm ảnh vào bài của người khác
+description: "Test case TC168. Expected HTTP 403. Requires fixture: otherPostId"
+url: "{{baseUrl}}/api/posts/{{otherPostId}}/images"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "imageUrl": "https://example.test/not-real.jpg",
+      "displayOrder": 0
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("otherPostId")) {
+        console.warn("TC168 skipped: thiếu fixture environment: otherPostId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC168 - HTTP status mong đợi: 403", function () {
+          pm.response.to.have.status(403);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 8000

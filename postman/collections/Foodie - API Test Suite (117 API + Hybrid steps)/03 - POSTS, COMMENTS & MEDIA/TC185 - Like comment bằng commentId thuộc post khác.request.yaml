@@ -1,0 +1,24 @@
+$kind: http-request
+description: "Test case TC185. Expected HTTP 404. Requires fixture: postId, otherCommentId"
+url: "{{baseUrl}}/api/posts/{{postId}}/comments/{{otherCommentId}}/like"
+method: POST
+headers:
+  Authorization: Bearer {{userToken}}
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("postId") || !pm.environment.get("otherCommentId")) {
+        console.warn("TC185 skipped: thiếu fixture environment: postId, otherCommentId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC185 - HTTP status mong đợi: 404", function () {
+          pm.response.to.have.status(404);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+    language: text/javascript
+order: 20000

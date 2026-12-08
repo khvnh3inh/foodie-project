@@ -26,6 +26,7 @@ namespace FoodieProject.Models
         public string Email { get; set; }
         public string FullName { get; set; }
         public string AvatarUrl { get; set; }
+        public string CoverUrl { get; set; }
         public string Bio { get; set; }
         public DateTime CreatedAt { get; set; }
         public int FollowersCount { get; set; }
@@ -88,6 +89,26 @@ namespace FoodieProject.Models
         public long TotalComments { get; set; }
         public int PostsToday { get; set; }
         public int NewUsersThisWeek { get; set; }
+    }
+
+    // ─── DTO: Admin – danh sách bình luận ─────────
+    public class AdminCommentDto
+    {
+        public int CommentId { get; set; }
+        public int PostId { get; set; }
+        public int? ParentId { get; set; }
+        public string PostTitle { get; set; }
+        public string Content { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public int UserId { get; set; }
+        public string Username { get; set; }
+        public string FullName { get; set; }
+    }
+
+    public class AdminCommentPage
+    {
+        public System.Collections.Generic.List<AdminCommentDto> Items { get; set; } = new System.Collections.Generic.List<AdminCommentDto>();
+        public int Total { get; set; }
     }
 
     // ─── DTO: Follow Response ─────────────────────

@@ -1,0 +1,36 @@
+$kind: http-request
+name: TC180 - Trả lời comment hợp lệ bằng ParentId (API step only)
+description: Tạo reply; đối chiếu ParentId bằng SQL hoặc GET comments.
+url: "{{baseUrl}}/api/posts/{{postId}}/comments"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "content": "Reply parent test",
+      "parentId": "{{commentId}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get("postId") || !pm.environment.get("commentId")) {
+        console.warn("TC180 skipped: thiếu fixture environment: postId, commentId");
+        pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("TC180 - HTTP status mong đợi: 201", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Response body có thể đọc được", function () {
+          pm.expect(pm.response.text()).to.be.a("string");
+      });
+      pm.test("Response JSON hợp lệ", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 15000

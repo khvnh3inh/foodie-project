@@ -1,0 +1,31 @@
+$kind: collection
+description: Bộ Postman để chạy nhanh các test API còn lại của Foodie localhost. Gồm 117 testcase API độc lập và các bước API bổ trợ cho testcase hybrid. Dựa trên route/controller trong foodieproject.zip. Testcase cần ID fixture sẽ tự skip nếu thiếu biến môi trường. Không chạy destructive request trên dữ liệu thật.
+variables:
+  baseUrl: https://localhost:44361
+  userUsername: binh113
+  userPassword: "123456"
+  adminUsername: admin113
+  adminPassword: "123456"
+  userToken: ""
+  adminToken: ""
+  otherUserToken: ""
+  fakeToken: not.a.valid.jwt
+  expiredToken: ""
+  userId: ""
+  otherUserId: ""
+  otherAdminId: ""
+  postId: ""
+  otherPostId: ""
+  createdPostId: ""
+  commentId: ""
+  otherCommentId: ""
+  restaurantId: ""
+  testRestaurantId: ""
+  pendingRestaurantId: ""
+  missingRestaurantId: "2147483647"
+  missingUserId: "2147483647"
+  savedCursor: ""
+  recipeCategory: mon-nuoc
+  searchTerm: Phở
+  otherUserUsername: ""
+  fixtureNote: Điền các ID fixture theo README trước khi chạy các request có điều kiện.
