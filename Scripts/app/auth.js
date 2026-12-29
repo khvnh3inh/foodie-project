@@ -219,15 +219,17 @@
             const username = document.getElementById('re-username').value.trim();
             const email = document.getElementById('re-email').value.trim();
             const password = document.getElementById('re-password').value;
+            const confirmPassword = document.getElementById('re-confirm').value;
             if (!fullname || !username || !email || !password) { showMsg('reg-msg', 'Vui lòng điền đầy đủ tất cả các trường.', 'error'); return; }
             if (password.length < 6) { showMsg('reg-msg', 'Mật khẩu phải có ít nhất 6 ký tự.', 'error'); return; }
+            if (password !== confirmPassword) { showMsg('reg-msg', 'Mật khẩu nhập lại không khớp.', 'error'); return; }
             const btn = document.getElementById('re-btn');
             btn.disabled = true; btn.textContent = 'Đang tạo tài khoản…';
             try {
                 const res = await fetch(API_BASE + '/api/auth/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ Username: username, Password: password, Email: email, FullName: fullname })
+                    body: JSON.stringify({ Username: username, Password: password, ConfirmPassword: confirmPassword, Email: email, FullName: fullname })
                 });
                 const data = await res.json();
                 if (res.ok || res.status === 201) {

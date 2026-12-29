@@ -622,6 +622,10 @@
                     <label>Mật khẩu (tối thiểu 6 ký tự)</label>
                     <input class="auth-input" id="re-password" type="password" placeholder="••••••" autocomplete="new-password" />
                 </div>
+                <div class="auth-field">
+                    <label>Nhập lại mật khẩu</label>
+                    <input class="auth-input" id="re-confirm" type="password" placeholder="••••••" autocomplete="new-password" />
+                </div>
                 <button class="auth-submit" id="re-btn" onclick="doRegister()">Tạo tài khoản</button>
             </div>
         </div>

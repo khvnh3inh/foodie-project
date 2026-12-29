@@ -29,6 +29,9 @@ namespace FoodieProject.Controllers
             if (request.Password.Length < 6)
                 return BadRequest("Password phải từ 6 ký tự trở lên.");
 
+            if (request.Password != request.ConfirmPassword)
+                return BadRequest("Mật khẩu nhập lại không khớp.");
+
             if (DatabaseHelper.GetUserByUsername(request.Username) != null)
                 return Content(HttpStatusCode.Conflict, new { error = "Username đã tồn tại." });
 
